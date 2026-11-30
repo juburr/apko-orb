@@ -148,7 +148,7 @@ archs:
 version: 2.1
 
 orbs:
-  apko: juburr/apko-orb@1.2.2
+  apko: juburr/apko-orb@1.2.3
 
 jobs:
   build-image:
@@ -186,8 +186,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: juburr/apko-orb/actions/install@v1.2.2
-      - uses: juburr/apko-orb/actions/build@v1.2.2
+      - uses: juburr/apko-orb/actions/install@v1.2.3
+      - uses: juburr/apko-orb/actions/build@v1.2.3
         with:
           config: apko.yaml
           image: ghcr.io/my-org/my-app:latest
@@ -229,7 +229,7 @@ apko reads registry credentials where Docker stores them, in `~/.docker/config.j
 version: 2.1
 
 orbs:
-  apko: juburr/apko-orb@1.2.2
+  apko: juburr/apko-orb@1.2.3
   cosign: juburr/cosign-orb@1.1.0
 
 jobs:
@@ -272,8 +272,8 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7
-      - uses: juburr/apko-orb/actions/install@v1.2.2
-      - uses: juburr/apko-orb/actions/publish@v1.2.2
+      - uses: juburr/apko-orb/actions/install@v1.2.3
+      - uses: juburr/apko-orb/actions/publish@v1.2.3
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
@@ -333,7 +333,7 @@ Installs apko for Linux on amd64 or arm64, matching the executor's CPU. In the d
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `version` | `1.4.6` | apko release to install; a leading `v` is ignored. Pin it so apko only changes when you decide to. Values that aren't a release version, such as `latest`, are rejected. |
+| `version` | `1.5.4` | apko release to install; a leading `v` is ignored. Pin it so apko only changes when you decide to. Values that aren't a release version, such as `latest`, are rejected. |
 | `install_path` | `$HOME/bin` | Absolute path of the directory to install into, writable without root. Created if needed, and added to `PATH` for later steps when it isn't already on it. A leading `~/` is expanded. |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `false`. See [Checksum Verification](#-checksum-verification). |
 | `caching` | `true` | Cache the verified release between jobs, keyed by version, CPU architecture and home directory. Only verified releases are cached, and a cached release is verified again before it is installed. |
@@ -420,14 +420,14 @@ Each of the orb's commands has a GitHub Action of the same name. The actions run
 The [Quick Start](#-quick-start) shows a complete workflow. To build packages with melange first and install them from a local signed repository, use the companion [melange-orb](https://github.com/juburr/melange-orb#-github-actions)'s actions:
 
 ```yaml
-      - uses: juburr/apko-orb/actions/install@v1.2.2
+      - uses: juburr/apko-orb/actions/install@v1.2.3
       - uses: juburr/melange-orb/actions/install@v1.3.0
       - uses: juburr/melange-orb/actions/keygen@v1.3.0
       - uses: juburr/melange-orb/actions/build@v1.3.0
         with:
           config: melange.yaml
           arch: x86_64
-      - uses: juburr/apko-orb/actions/build@v1.2.2
+      - uses: juburr/apko-orb/actions/build@v1.2.3
         with:
           config: apko.yaml
           image: ghcr.io/my-org/my-app:latest
@@ -436,7 +436,7 @@ The [Quick Start](#-quick-start) shows a complete workflow. To build packages wi
 
 How they differ from the orb's commands:
 
-- **Versions.** An action is referenced by the repository's release tag, such as `v1.2.2`, the same tag the orb is published from. There is no moving major tag such as `v1` yet. For the strongest pinning, use the tag's commit SHA: `juburr/apko-orb/actions/build@<sha> # v1.2.1`.
+- **Versions.** An action is referenced by the repository's release tag, such as `v1.2.3`, the same tag the orb is published from. There is no moving major tag such as `v1` yet. For the strongest pinning, use the tag's commit SHA: `juburr/apko-orb/actions/build@<sha> # v1.2.1`.
 - **Environment variables.** The orb expands `$NAME` in its string parameters with the CircleCI CLI, which GitHub's runners don't have, so the actions take values as they are. Use GitHub's expressions instead, such as `image: ghcr.io/my-org/my-app:${{ github.sha }}`. A leading `~` in `install_path` is still the home directory.
 - **`log_level` and the booleans.** CircleCI checks the orb's enums and booleans before any step runs. The actions' inputs are plain strings, which the scripts check before running apko: `log_level` must be one of apko's levels, and `vcs`, `sbom` and `offline` must be `true` or `false`.
 - **Credentials.** `login`'s `username` and `password` name variables the workflow sets in the `env` of the step that uses it, from secrets. `publish` exports `APKO_DIGEST` and `APKO_DIGEST_REF` to later steps through `GITHUB_ENV`, and reads `GITHUB_TOKEN` for `ghcr.io` when its step's `env` sets it.
@@ -472,7 +472,7 @@ Behavior changes:
 - When `config` does not exist, `build` now prints `ERROR: Configuration YAML does not exist at: <config>` to stderr. Before, the message had no `ERROR:` prefix and went to stdout.
 - `install` defaults to `verify_checksums: strict` instead of `known_versions`, so an apko version with no checksum in the orb's table fails the install. See [Checksum Verification](#-checksum-verification).
 - `install_path` defaults to `$HOME/bin` instead of `/home/circleci/bin`, the same directory on CircleCI's images. It must be an absolute path without a `:`, and it is created and added to the `PATH` of later steps when needed.
-- `version` must be a release version, such as `1.4.6`. Anything else is rejected before anything is downloaded.
+- `version` must be a release version, such as `1.5.4`. Anything else is rejected before anything is downloaded.
 - `install` needs bash 4 or newer, and fails when the downloaded binary can't run on the executor.
 - The cache key and location changed, so the first run after upgrading downloads apko again.
 
@@ -512,7 +512,7 @@ The `install` command checks the downloaded apko binary against a SHA-512 lookup
 | `known_versions` | ✅ Verified; install fails on mismatch | ⚠️ Installed **unverified**, with a warning |
 | `false` | ⚠️ Not verified | ⚠️ Installed **unverified** |
 
-The table covers apko releases from 0.1 up to the default `version`, 1.4.6, on both architectures. If you pin an apko release newer than this orb, `strict` fails until the orb is upgraded. Upgrade the orb (or open a PR adding the checksum, generated with `src/scripts/install_hash.sh`) rather than opting out. `known_versions` and `false` remain available for cases where you accept running an unverified binary.
+The table covers apko releases from 0.1 up to the default `version`, 1.5.4, on both architectures. If you pin an apko release newer than this orb, `strict` fails until the orb is upgraded. Upgrade the orb (or open a PR adding the checksum, generated with `src/scripts/install_hash.sh`) rather than opting out. `known_versions` and `false` remain available for cases where you accept running an unverified binary.
 
 > [!WARNING]
 > **Changed in v1.0.0:** the default was previously `known_versions`, which installed unlisted versions without verification. Pipelines that pin an apko version newer than the orb's table now fail until they upgrade the orb or set `verify_checksums: known_versions` explicitly.
