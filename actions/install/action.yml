@@ -31,8 +31,8 @@ inputs:
     default: strict
   version:
     description: >
-      Version of apko to install, such as 1.4.6. A leading "v" is ignored.
-    default: "1.4.6"
+      Version of apko to install, such as 1.5.4. A leading "v" is ignored.
+    default: "1.5.4"
 
 runs:
   using: composite

@@ -30,9 +30,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "1.4.6"
+    default: "1.5.4"
     description: >
-      Version of apko to install, such as 1.4.6. A leading "v" is
+      Version of apko to install, such as 1.5.4. A leading "v" is
       ignored, and environment variables are expanded.
 steps:
   - when:

@@ -9,7 +9,7 @@ description: >
 usage:
   version: 2.1
   orbs:
-    apko: juburr/apko-orb@1.2.2
+    apko: juburr/apko-orb@1.2.3
   jobs:
     build-image:
       docker:
